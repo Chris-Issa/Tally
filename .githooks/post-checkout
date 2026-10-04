@@ -1,0 +1,12 @@
+#!/bin/sh
+# Regenerate the local project after the source tree changes.
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+export PATH
+if [ "${3:-0}" = 1 ] && [ -f project.yml ]; then
+  if command -v xcodegen >/dev/null 2>&1; then
+    xcodegen generate || echo "Project generation failed; run xcodegen generate after fixing the error." >&2
+  else
+    echo "XcodeGen is missing; install it and run xcodegen generate." >&2
+  fi
+fi
+exit 0

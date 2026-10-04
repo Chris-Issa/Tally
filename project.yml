@@ -1,0 +1,72 @@
+name: IntrocourseApp # Rename when you choose your app name.
+
+# Keep the app sources first; put reference folders before loose project files.
+options:
+  groupSortPosition: top
+  groupOrdering:
+    - order: [IntrocourseApp, docs, diagrams, screenshots] # Rename the first entry with the source folder.
+
+# Keep project and app documentation visible in Xcode without bundling it.
+fileGroups:
+  - project.yml
+  - .swiftlint.yml
+  - .gitignore
+  - README.md
+  - AGENTS.md
+  - docs
+  - diagrams
+  - screenshots
+
+targets:
+  IntrocourseApp: # Rename this target and the source folder together.
+    type: application
+    platform: iOS
+    deploymentTarget: "27.0"
+    sources:
+      - path: IntrocourseApp
+    scheme: {}
+    info:
+      path: IntrocourseApp/Supporting/Info.plist
+      properties:
+        CFBundleDisplayName: $(DISPLAY_NAME)
+        CFBundleLocalizations: [en]
+        CFBundlePackageType: $(PRODUCT_BUNDLE_PACKAGE_TYPE)
+        ITSAppUsesNonExemptEncryption: NO
+        UILaunchScreen:
+          UIViewControllerBasedStatusBarAppearance: false
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+        TARGETED_DEVICE_FAMILY: 1
+        PRODUCT_NAME: IntrocourseApp
+        DISPLAY_NAME: IntrocourseApp
+        PRODUCT_BUNDLE_IDENTIFIER: "de.tum.cit.aet.ios2627.s84bbeab7984aa6a2.introcourseapp"
+        DEVELOPMENT_TEAM: "T7PP2KY2B6"
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        # SwiftLint scans the whole repository, including source folders added later.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    postCompileScripts:
+      - name: SwiftLint
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "${CONFIGURATION}" = "Release" ]; then
+            exit 0
+          fi
+          export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+          swiftlint_binary="${SWIFTLINT_BINARY:-swiftlint}"
+          if ! command -v "$swiftlint_binary" >/dev/null 2>&1; then
+            echo "error: SwiftLint is missing. Install it using docs/development.md." >&2
+            exit 1
+          fi
+          installed_version=$("$swiftlint_binary" version)
+          if ! printf '%s\n%s\n' 0.65.1 "$installed_version" | sort -V -C; then
+            echo "error: SwiftLint $installed_version is too old; install 0.65.1 or later." >&2
+            exit 1
+          fi
+          cd "${SRCROOT}"
+          "$swiftlint_binary" lint --strict --config .swiftlint.yml

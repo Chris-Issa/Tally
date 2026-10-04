@@ -1,0 +1,16 @@
+#!/bin/sh
+# Local reminder. CI remains the authoritative check. Never rewrite or stage code here.
+set -eu
+# Xcode does not inherit the shell's Homebrew PATH when it invokes Git hooks.
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+export PATH
+if ! command -v swiftlint >/dev/null 2>&1; then
+  echo "SwiftLint is missing. Install it using docs/development.md." >&2
+  exit 1
+fi
+installed_version=$(swiftlint version)
+if ! printf '%s\n%s\n' 0.65.1 "$installed_version" | sort -V -C; then
+  echo "SwiftLint $installed_version is too old; install 0.65.1 or later." >&2
+  exit 1
+fi
+swiftlint lint --strict --quiet --config .swiftlint.yml
