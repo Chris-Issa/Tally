@@ -21,6 +21,8 @@ In Xcode, choose a simulated iPhone as the run destination and click Run. Your a
 
 > TODO: Introduce yourself in one or two sentences for the Day 1 Git exercise.
 
+I'm Chris, a Management and Technology student at TUM specializing in Computer Engineering. I'm also a music producer and artist manager who runs my own studio called Equinox, and I'm here to learn how to build real apps for the people I work with.
+
 ## App and users
 
 > TODO: Name the people your app serves, the problem they face, and the outcome you want to improve. Keep this about the user's problem, not a feature list.
