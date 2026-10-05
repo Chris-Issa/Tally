@@ -7,7 +7,18 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        Text("Your app starts here")
+        NavigationStack {
+            ContentUnavailableView {
+                Label("Add your services", systemImage: "slider.horizontal.3")
+            } description: {
+                Text("Set your services and prices once,\n then reuse them in every quote.")
+            }
+            .navigationTitle("Services")
+            
+            .toolbar {
+                Button("Add service", systemImage: "plus") {}
+            }
+        }
     }
 }
 
