@@ -53,9 +53,21 @@ The outcome Tally aims to improve is that a producer can build a clear, fair quo
 
 > TODO: Define the domain terms that matter to your stories. Embed the analysis object model below. Commit both its editable source and a PNG or JPEG export in `diagrams/`.
 
+## Domain model
+
+The analysis object model below shows the main classes and how they connect.
+
 | Term | Meaning in this app |
 |------|---------------------|
-| TODO | Replace with a domain term. |
+| Service | Something the producer sells. It has a name, a set price, and a number of included revisions. |
+| ServiceCatalogue | The producer's list of usual services. This is where services are added, edited, and deleted. |
+| Quote | An offer for one client and one song. It holds the client name, client currency, work title, date, deposit percent, and terms, plus a list of items. It works out its own total, deposit amount, and converted total. |
+| QuoteItem | One service picked for a song on a quote. Its price can be adjusted for that quote only. |
+| ExchangeRate | Today's rate between the producer's currency and the client's currency, along with the time it was fetched. |
+| QuoteBook | The saved quotes. The producer can search it by client, sort it by date, and duplicate an old quote to reuse it. |
+| UserSettings | The producer's own details and defaults. This covers their name, contact info, preferred currency, deposit percent, and terms. |
+| Deposit | The share of the total the client pays up front. It is a calculation on the quote, not its own class. |
+| Client Currency | The currency the client wants to see the total in. It is stored on the quote. |
 
 <!-- Add the exported image here, for example: ![Analysis object model](diagrams/aom.png) -->
 
@@ -64,6 +76,8 @@ The outcome Tally aims to improve is that a producer can build a clear, fair quo
 > TODO: Embed the subsystem diagram below and explain how a main user action moves through the app. Name who owns the relevant state and rules, how data and actions cross boundaries, and where saved state, the web API, and the Swift package fit. Describe the code that actually exists. Keep the editable diagram source and an image export in `diagrams/`.
 
 <!-- Add the exported image here, for example: ![Subsystem decomposition](diagrams/subsystems.png) -->
+![Subsystem decomposition](/diagrams/TallyUML.png)
+
 
 ### User experience
 
@@ -80,3 +94,42 @@ The outcome Tally aims to improve is that a producer can build a clear, fair quo
 ## Generative AI use
 
 > TODO: Say whether GenAI materially influenced a decision or produced work you kept. If it did, name the tool and model when available, what you used it for, what it affected, and how you checked the result. If it did not, say so briefly. Follow the [course guidance on transparent GenAI use](https://outline.aet.cit.tum.de/doc/guidelines-for-transparent-use-of-generative-ai-UGJcMrOa3N).
+
+## Abbott's Technique
+
+**Nouns**
+
+| Noun in the text | Verdict | Where it lands |
+|---|---|---|
+| service | class | Service |
+| usual services, the list | class | Service Catalogue |
+| quote | class | Quote |
+| a service picked for a song | class | QuoteItem |
+| exchange rate | class | ExchangeRate |
+| saved quotes, history | class | QuoteBook |
+| rules, deposit, terms, preferred currency | class | UserSettings |
+| producer | no class, there is only one user | name and contactInfo on UserSettings |
+| client | no class | clientName and clientCurrency on Quote |
+| song | no class | workTitle on Quote |
+| total | no class, it is a calculation | total() on Quote |
+| deposit amount | no class, it is a calculation | worked out in Quote from total() and depositPercent |
+| messaging app | outside the system | the share sheet |
+
+**Verbs**
+
+| Verb in the text | Lands in |
+|---|---|
+| keep, set up the list | addService, editService, deleteService on Service Catalogue |
+| tap the services | addItem on Quote |
+| adjust the amounts | changeItemPrice on Quote |
+| remove | removeItem on Quote |
+| see the total | total() on Quote |
+| see it in the client's currency | convertedTotal() on Quote, fetch() and retry() on ExchangeRate |
+| save | saveQuote on QuoteBook |
+| find | searchByClient and sortByDate on QuoteBook |
+| reuse | duplicate() on Quote |
+| share | shareText() on Quote |
+
+**Adjectives and small facts**
+
+Usual and set price becomes price and name on Service. Included revisions becomes includedRevisions on Service, and addService now takes it as its third parameter. Preferred currency becomes preferredCurrency. Client's currency becomes clientCurrency. Today's rate becomes rate and fetchedAt. Deposit becomes depositPercent. Fair rules becomes terms. Under a client's name becomes clientName and date. The producer's own details become name and contactInfo. All of these are in the UML.
