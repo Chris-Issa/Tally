@@ -27,7 +27,25 @@ I'm Chris, a Management and Technology student at TUM specializing in Computer E
 
 > TODO: Name the people your app serves, the problem they face, and the outcome you want to improve. Keep this about the user's problem, not a feature list.
 
+Tally is for independent music producers and sound engineers who quote many clients on different services, often in several currencies.
+
+Every song needs a different mix of services, but the services and the rules behind them stay the same. Today producers rebuild each quote by hand, work out the currency in their head, and sometimes forget to state their terms. That makes quotes slow, different from client to client, and open to disputes over what was agreed.
+
+The outcome Tally aims to improve is that a producer can build a clear, fair quote for a new song in about two minutes and send it right away.
+
+**Here is how it works.** You set up your usual services once, like recording, mixing, and mastering, each with a price in your preferred currency. For each new song, you tap the services it needs, adjust the amounts if needed, and see the total instantly. The app shows the total in your preferred currency and in the client's currency using today's exchange rate. It adds your fair rules at the bottom, like the deposit and how many revisions are included. You save the quote under the client's name and can share it via any messaging app.
+
 ### User stories
+
+1. As a producer, I want to keep a list of my usual services with set prices, so I never retype them for each client.
+
+2. As a producer, I want to pick services for a song and see the total update right away, so I can build a quote in minutes.
+
+3. As a producer, I want to see the total in my client's currency using today's rate, so I do not have to calculate it myself.
+
+4. As a producer, I want to save a quote under a client name and find it later, so I can reuse or review past work.
+
+5. As a producer, I want to share a finished quote as text with my deposit and revision rules already included, so both sides know what was agreed.
 
 > TODO: On Day 1, draft brief stories for your main user tasks here. On Day 2, create the GitLab issues and replace the drafts with links. Keep acceptance criteria, priority, estimates, and work breakdown in GitLab rather than duplicating them here.
 
