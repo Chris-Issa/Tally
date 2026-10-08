@@ -4,6 +4,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct IntrocourseApp: App {
@@ -11,5 +12,6 @@ struct IntrocourseApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: Service.self)
     }
 }
