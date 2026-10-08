@@ -84,8 +84,13 @@ The analysis object model below shows the main classes and how they connect.
 > TODO: Link the Human Interface Guidelines that shaped your navigation, feedback, and accessibility choices. For each, name what you changed in the app and why it helps your users. Explain what a user should find after reopening the app, or why a stateless experience makes sense if you and your tutor agreed on one.
 
 ### Data and dependencies
+### Web API
+The app uses the Frankfurter exchange rate API at https://frankfurter.dev. A producer builds a quote in their own pricing currency, and a client abroad needs to see that quote in theirs. Exchange rates change every day, so they cannot be shipped inside the app, and a stale hard coded rate would put a wrong price on a quote. The API gives the app the day's rate for any pair of currencies, so the producer can pick any target currency and the quote shows the converted price.
+I chose Frankfurter because it is free, needs no account and no API key, and allows commercial use. It offers about 165 current currencies. Its rates are daily mid market rates from central banks, not live prices, so the app shows the date of the rate next to a converted price.
+The API has no conversion endpoint, so the app fetches the rate and multiplies the price itself. The networking code is in ExchangeRateService.swift. It fetches the list of currencies for the picker and the latest rates for a chosen base currency. It uses URLSession with async and await, checks the HTTP status, decodes the JSON with Codable, and logs problems with Logger. It lives outside the SwiftUI views.
 
-> TODO: Name the web API and why its data belongs in your app. Explain the loading, error, and retry behavior. Name and link the remote Swift package, describe the feature that uses it, and explain why adding this dependency is worthwhile.
+### Loading, error, and retry
+Request state is held in an @Observable type that is separate from the SwiftData models, and the views only read that state. While a request is running, the screen shows a progress indicator. When the request succeeds, the converted price and the date of the rate are shown. When it fails, for example with no internet or a bad response from the server, the screen shows a clear message instead of a price, and a Retry button sends the same request again. The service uses a session with the cache switched off, so every request asks the server and a converted price never comes from a saved answer on the phone.
 
 ## Build and test
 
