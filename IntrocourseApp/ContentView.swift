@@ -20,19 +20,6 @@ struct ContentView: View {
                 SettingsView()
             }
         }
-        // Testing the API - Will remove later.
-        .task {
-                    let service = ExchangeRateService()
-                    do {
-                        let currencies = try await service.fetchCurrencies()
-                        print("Got \(currencies.count) currencies, first is \(currencies.first?.name ?? "none")")
-
-                        let rates = try await service.fetchRates(base: "EUR", quotes: ["USD", "GBP"])
-                        print("Rates", rates)
-                    } catch {
-                        print("Test failed", error)
-                    }
-        }
     }
 }
 
