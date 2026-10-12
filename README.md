@@ -18,19 +18,12 @@ open IntrocourseApp.xcodeproj
 In Xcode, choose a simulated iPhone as the run destination and click Run. Your app opens in Device Hub. If you rename the project, update the open command above. The starter screen only checks that the project launches. Replace it with your own app. Use the **Course work** issue board to follow the daily issues and plan your own stories. For app changes, open focused MRs from linked issues or tasks, make them easy to test, and merge only after tutor approval and passing checks.
 
 ## About me
-
-> TODO: Introduce yourself in one or two sentences for the Day 1 Git exercise.
-
 I'm Chris, a Management and Technology student at TUM specializing in Computer Engineering. I'm also a music producer and artist manager who runs my own studio called Equinox, and I'm here to learn how to build real apps for the people I work with.
 
 ## App and users
 
-> TODO: Name the people your app serves, the problem they face, and the outcome you want to improve. Keep this about the user's problem, not a feature list.
-
 Tally is for independent music producers and sound engineers who quote many clients on different services, often in several currencies.
-
 Every song needs a different mix of services, but the services and the rules behind them stay the same. Today producers rebuild each quote by hand, work out the currency in their head, and sometimes forget to state their terms. That makes quotes slow, different from client to client, and open to disputes over what was agreed.
-
 The outcome Tally aims to improve is that a producer can build a clear, fair quote for a new song in about two minutes and send it right away.
 
 **Here is how it works.** You set up your usual services once, like recording, mixing, and mastering, each with a price in your preferred currency. For each new song, you tap the services it needs, adjust the amounts if needed, add VAT or a discount, and see the total instantly. The app shows the total in your preferred currency and in the client's currency using today's exchange rate. It adds your fair rules at the bottom, like the deposit and how many revisions are included. You save the quote under the project title, with the client's name below it, and can share it via any messaging app.
@@ -49,12 +42,9 @@ The outcome Tally aims to improve is that a producer can build a clear, fair quo
 
 > TODO: On Day 1, draft brief stories for your main user tasks here. On Day 2, create the GitLab issues and replace the drafts with links. Keep acceptance criteria, priority, estimates, and work breakdown in GitLab rather than duplicating them here.
 
-## Domain model
-
 > TODO: Define the domain terms that matter to your stories. Embed the analysis object model below. Commit both its editable source and a PNG or JPEG export in `diagrams/`.
 
 ## Domain model
-
 The analysis object model below shows the main classes and how they connect.
 
 | Term | Meaning in this app |
@@ -72,14 +62,15 @@ The analysis object model below shows the main classes and how they connect.
 | Deposit | The share of the total the client pays up front. It is a calculation on the quote, not its own class. |
 | Client Currency | The currency the client wants to see the total in. It is stored on the quote. |
 
-<!-- Add the exported image here, for example: ![Analysis object model](diagrams/aom.png) -->
+![Analysis object model](diagrams/TallyUML.png)
 
 ## Design and architecture
 
 > TODO: Embed the subsystem diagram below and explain how a main user action moves through the app. Name who owns the relevant state and rules, how data and actions cross boundaries, and where saved state, the web API, and the Swift package fit. Describe the code that actually exists. Keep the editable diagram source and an image export in `diagrams/`.
 
-<!-- Add the exported image here, for example: ![Subsystem decomposition](diagrams/subsystems.png) -->
-![Subsystem decomposition](/diagrams/TallyUML.png)
+![Subsystem decomposition](diagrams/Tally%20Subsystem%20Decomposition.png)
+
+Quote sits at the center of the app. The other parts either feed it or use what it produces. Services provides the Selected Services Service, which gives Quote the services the producer taps for a song, with their names, prices, and included revisions. Preferences provides the User Data Service, which gives Quote the producer's name, contact info, preferred currency, deposit percent, and terms, so every quote starts with the right defaults and rules. To show the total in the client's currency, Quote asks the Exchange Rate Server outside the app for today's rate through the Currency Rates Service and does the conversion itself. When the producer saves, Quote provides the finished quote through the Generated Quote Service, and Quote Book stores it so the producer can search, sort, and reuse it later. Services, Preferences, and Quote Book never talk to each other directly. Everything goes through Quote.
 
 ### Building a quote
 
@@ -88,6 +79,7 @@ The Quotes tab lists saved quotes, newest first. The pencil button opens the New
 The sheet owns the quote while it is being built. It keeps the items, the VAT choice, and the discount as view state and works out the subtotal, discount, VAT, and total from them on every change, so the total is never stored twice and cannot drift. Save is available once there is a project title and at least one service. Saving creates a SwiftData `Quote` with copies of the items and the total, so later changes to a service do not change a quote that was already sent. Tapping a saved quote opens a read-only detail screen, and swiping deletes it after a confirmation alert. The sheet and the detail screen share one totals section, so both show the same lines.
 
 The VAT switch and VAT rate are stored with `@AppStorage` (`chargesVAT`, `vatPercent`), so the next quote starts with the last choice. A producer who does not charge VAT switches it off once. They start as VAT on at 19 percent. The terms start from the `terms` preference on every new quote and can be changed for that quote only, and they are empty until the Settings tab writes them. When Settings is built, it only needs to edit these same keys.
+
 
 ### User experience
 
