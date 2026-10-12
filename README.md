@@ -33,7 +33,7 @@ Every song needs a different mix of services, but the services and the rules beh
 
 The outcome Tally aims to improve is that a producer can build a clear, fair quote for a new song in about two minutes and send it right away.
 
-**Here is how it works.** You set up your usual services once, like recording, mixing, and mastering, each with a price in your preferred currency. For each new song, you tap the services it needs, adjust the amounts if needed, and see the total instantly. The app shows the total in your preferred currency and in the client's currency using today's exchange rate. It adds your fair rules at the bottom, like the deposit and how many revisions are included. You save the quote under the client's name and can share it via any messaging app.
+**Here is how it works.** You set up your usual services once, like recording, mixing, and mastering, each with a price in your preferred currency. For each new song, you tap the services it needs, adjust the amounts if needed, add VAT or a discount, and see the total instantly. The app shows the total in your preferred currency and in the client's currency using today's exchange rate. It adds your fair rules at the bottom, like the deposit and how many revisions are included. You save the quote under the project title, with the client's name below it, and can share it via any messaging app.
 
 ### User stories
 
@@ -61,8 +61,11 @@ The analysis object model below shows the main classes and how they connect.
 |------|---------------------|
 | Service | Something the producer sells. It has a name, a set price, and a number of included revisions. |
 | ServiceCatalogue | The producer's list of usual services. This is where services are added, edited, and deleted. |
-| Quote | An offer for one client and one song. It holds the client name, client currency, work title, date, deposit percent, and terms, plus a list of items. It works out its own total, deposit amount, and converted total. |
-| QuoteItem | One service picked for a song on a quote. Its price can be adjusted for that quote only. |
+| Quote | An offer for one project. It holds the project title, an optional client name, extra fields, the date, the items, the VAT choice and rate, the discount, the total, and the terms. The total is saved as it was when the quote was created, so it matches what the client received. Client currency and deposit come with later stories. |
+| QuoteItem | One service picked for a quote. It copies the service's name, price, and included revisions, so the price can be adjusted for that quote only and later edits to the service do not change saved quotes. |
+| Extra field | A label and value the producer adds to one quote, such as a company tax number. |
+| Discount | A reduction on the quote. The producer enters it as a percent, an amount, or the final total, and the app works out the rest. It is a calculation, not its own class. |
+| VAT | Value added tax on the discounted price. It can be switched off for small businesses that do not charge it. |
 | ExchangeRate | Today's rate between the producer's currency and the client's currency, along with the time it was fetched. |
 | QuoteBook | The saved quotes. The producer can search it by client, sort it by date, and duplicate an old quote to reuse it. |
 | UserSettings | The producer's own details and defaults. This covers their name, contact info, preferred currency, deposit percent, and terms. |
@@ -78,6 +81,13 @@ The analysis object model below shows the main classes and how they connect.
 <!-- Add the exported image here, for example: ![Subsystem decomposition](diagrams/subsystems.png) -->
 ![Subsystem decomposition](/diagrams/TallyUML.png)
 
+### Building a quote
+
+The Quotes tab lists saved quotes, newest first. The pencil button opens the New Quote sheet. There the producer enters a project title, an optional client name, and any extra fields. "Add Services" opens the saved services with checkmarks, and tapping one adds it to the quote or removes it again. Each item's price can be changed for this quote only. Below the services are the VAT switch and rate, the discount, the totals, and the terms.
+
+The sheet owns the quote while it is being built. It keeps the items, the VAT choice, and the discount as view state and works out the subtotal, discount, VAT, and total from them on every change, so the total is never stored twice and cannot drift. Save is available once there is a project title and at least one service. Saving creates a SwiftData `Quote` with copies of the items and the total, so later changes to a service do not change a quote that was already sent. Tapping a saved quote opens a read-only detail screen, and swiping deletes it after a confirmation alert. The sheet and the detail screen share one totals section, so both show the same lines.
+
+The VAT switch and VAT rate are stored with `@AppStorage` (`chargesVAT`, `vatPercent`), so the next quote starts with the last choice. A producer who does not charge VAT switches it off once. They start as VAT on at 19 percent. The terms start from the `terms` preference on every new quote and can be changed for that quote only, and they are empty until the Settings tab writes them. When Settings is built, it only needs to edit these same keys.
 
 ### User experience
 

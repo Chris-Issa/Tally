@@ -12,6 +12,6 @@ struct IntrocourseApp: App {
         WindowGroup {
             ContentView()
         }
-        .modelContainer(for: Service.self)
+        .modelContainer(for: [Service.self, Quote.self])
     }
 }
