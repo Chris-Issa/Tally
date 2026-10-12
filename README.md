@@ -96,6 +96,10 @@ The API has no conversion endpoint, so the app fetches the rate and multiplies t
 ### Loading, error, and retry
 Request state is held in an @Observable type that is separate from the SwiftData models, and the views only read that state. While a request is running, the screen shows a progress indicator. The currency list is loaded once when the app opens and kept in memory until the app is quit. If it fails, for example with no internet, the currency picker shows a clear message and a Retry button. The converted total in the client's currency comes with story 3. The service uses a session with the cache switched off, so every request asks the server and a converted price never comes from a saved answer on the phone.
 
+### Swift package
+The app uses PopupView by exyte, pinned to version 5.0.8 in project.yml. It shows a short message at the top of the screen, like "Service added" or "Quote deleted", that disappears on its own after two seconds. This tells the producer that an action worked without an alert they have to close. iOS has no built-in message like this.
+I chose PopupView because it is well maintained, small, and has no other dependencies. It is used in one place, Toast.swift, so every screen shows the same message the same way. VoiceOver reads each message aloud.
+
 ## Build and test
 
 > TODO: Add any app-specific setup needed after `xcodegen generate`, without committing secrets. Give a tutor concrete steps to check your main user flows, what should survive relaunch, a failed request and retry, light and dark appearance, and larger text. Record what you actually tested.

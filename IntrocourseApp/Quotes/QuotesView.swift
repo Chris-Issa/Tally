@@ -7,6 +7,7 @@ struct QuotesView: View {
     @State private var showingAddQuote = false
     @State private var showingDeleteConfirmation = false
     @State private var quoteToDelete: Quote?
+    @State private var toastMessage: String?
 
     var body: some View {
         NavigationStack {
@@ -40,6 +41,7 @@ struct QuotesView: View {
                         Button("Cancel", role: .cancel) {}
                         Button("Delete Quote", role: .destructive) {
                             modelContext.delete(quote)
+                            toastMessage = "Quote deleted"
                         }
                     } message: { _ in
                         Text("This quote will be permanently deleted. You can't undo this.")
@@ -53,9 +55,10 @@ struct QuotesView: View {
                 }
             }
             .sheet(isPresented: $showingAddQuote) {
-                AddQuoteView()
+                AddQuoteView { toastMessage = "Quote saved" }
             }
         }
+        .toast($toastMessage)
     }
 }
 
