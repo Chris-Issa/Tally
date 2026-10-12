@@ -100,12 +100,22 @@ Request state is held in an @Observable type that is separate from the SwiftData
 
 ## Generative AI use
 
-> TODO: Say whether GenAI materially influenced a decision or produced work you kept. If it did, name the tool and model when available, what you used it for, what it affected, and how you checked the result. If it did not, say so briefly. Follow the [course guidance on transparent GenAI use](https://outline.aet.cit.tum.de/doc/guidelines-for-transparent-use-of-generative-ai-UGJcMrOa3N).
+GenAI helped shape this app. I used **Claude Code** as well as **Claude Chat** with the model **Claude Opus 5.5**. I ran Claude Code in manual mode, so it showed me every file change and command first, and nothing changed until I approved it. I used it because I am new to Swift and many other concept which we had to tackle in this project, and I wanted to move in the right pace while still learning how the code works. Claude helped writing code chunks where necessary and fix issues. The app idea, the users and their problem, the user stories, the app icon artwork, and all product and architecture decisions are my own. Claude Code helped me think through the decisions and weigh advantages against disadvantages and teach me things I did not know before. The place Claude had a major impact is setting up the API and connecting it, as well as setting up SwiftData, since this is the first time I use any of those and the first time I ever work with Swift.
+Claude has done the following:
+- **Code review and setup.** It reviewed README and code against common conventions and gave me a list of findings. I fixed what I saw fit inside the merge request that already touched that file.
+- **The quote builder.** I copied `ServicesView` myself and asked Claude Code to adapt it into the Quotes screen. After that, it wrote most of the code for the New Quote sheet, the service picker, the quote detail screen, and the VAT and discount math, based on my instructions and with help from Claude. I then asked it to review all changes and report any piece of code that was unnecessary from the adaptation.
+- **Exchange rate API.** This is where Claude had the biggest impact, because it was my first time connecting an app to a web API. It helped me understand how an API works and choose the Frankfurter API (free, no key needed) and wrote `ExchangeRateService`using the lectures notes and my input regarding how it should be built. Along the way it explained each step, so I understand how a request travels from the app to the server and back.
+- **Tutor review fixes.** It explained my tutor's comments when I did not understand them, then suggested small fixes that I approved one at a time, and chaned the suggestion based on what I saw fitting. It also helped me draft my replies to the tutor.
+- **App name and icon.** I designed the icon. Claude Code showed me how to add it and how to change the app's display name to Tally everywhere a user can see it.
+- **Swift package.** I wanted a UI element that confirms a user's action. Claude Code suggested packages, I chose PopupView, and it suggested the toast code, which I approved after review.
+- **Writing.** It drafted parts of this README, as well as issue descriptions, merge request descriptions, and commit messages. I edited these to match my own wording and decisions.
+- **Requirements check.** It compared the app on `main` with the course requirements and listed what was still missing, which I used to plan my last steps.
+
+**How I checked the results.** I read each change before approving it. When I didn't understand a line, I asked for an explanation. I rejected or changes that went beyond what I asked for. I built and ran the app in the simulator after each change and tried the affected flows by hand, including the empty states. My tutor reviewed every merge request before I merged it. Each merge request discloses GenAI usage in its description.
 
 ## Abbott's Technique
 
 **Nouns**
-
 | Noun in the text | Verdict | Where it lands |
 |---|---|---|
 | service | class | Service |
@@ -123,7 +133,6 @@ Request state is held in an @Observable type that is separate from the SwiftData
 | messaging app | outside the system | the share sheet |
 
 **Verbs**
-
 | Verb in the text | Lands in |
 |---|---|
 | keep, set up the list | addService, editService, deleteService on Service Catalogue |
@@ -138,5 +147,4 @@ Request state is held in an @Observable type that is separate from the SwiftData
 | share | shareText() on Quote |
 
 **Adjectives and small facts**
-
 Usual and set price becomes price and name on Service. Included revisions becomes includedRevisions on Service, and addService now takes it as its third parameter. Preferred currency becomes preferredCurrency. Client's currency becomes clientCurrency. Today's rate becomes rate and fetchedAt. Deposit becomes depositPercent. Fair rules becomes terms. Under a client's name becomes clientName and date. The producer's own details become name and contactInfo. All of these are in the UML.
