@@ -18,9 +18,11 @@ struct AddServiceView: View {
     @State private var detail: String
 
     private let service: Service?
+    private let onSave: () -> Void
 
-    init(service: Service? = nil) {
+    init(service: Service? = nil, onSave: @escaping () -> Void = {}) {
         self.service = service
+        self.onSave = onSave
         _name = State(initialValue: service?.name ?? "")
         _detail = State(initialValue: service?.detail ?? "")
         _price = State(initialValue: service?.price)
@@ -65,6 +67,7 @@ struct AddServiceView: View {
         } else {
             modelContext.insert(Service(name: name, detail: detail, price: price, includedRevisions: includedRevisions))
         }
+        onSave()
         dismiss()
     }
 }

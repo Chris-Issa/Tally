@@ -6,6 +6,7 @@ struct ServicesView: View {
     @Query(sort: [SortDescriptor(\Service.name), SortDescriptor(\Service.detail)]) private var services: [Service]
     @State private var showingAddService = false
     @State private var serviceToEdit: Service?
+    @State private var toastMessage: String?
 
     var body: some View {
         NavigationStack {
@@ -22,6 +23,7 @@ struct ServicesView: View {
                             .swipeActions(edge: .trailing) {
                                 Button("Delete", systemImage: "trash", role: .destructive) {
                                     modelContext.delete(service)
+                                    toastMessage = "Service deleted"
                                 }
                             }
                             .swipeActions(edge: .leading) {
@@ -40,12 +42,13 @@ struct ServicesView: View {
                 }
             }
             .sheet(isPresented: $showingAddService) {
-                AddServiceView()
+                AddServiceView { toastMessage = "Service added" }
             }
             .sheet(item: $serviceToEdit) { service in
-                AddServiceView(service: service)
+                AddServiceView(service: service) { toastMessage = "Service updated" }
             }
         }
+        .toast($toastMessage)
     }
 }
 

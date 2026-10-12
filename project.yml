@@ -17,6 +17,11 @@ fileGroups:
   - diagrams
   - screenshots
 
+packages:
+  PopupView:
+    url: https://github.com/exyte/PopupView
+    exactVersion: 5.0.8
+
 targets:
   IntrocourseApp: # Rename this target and the source folder together.
     type: application
@@ -24,6 +29,8 @@ targets:
     deploymentTarget: "27.0"
     sources:
       - path: IntrocourseApp
+    dependencies:
+      - package: PopupView
     scheme: {}
     info:
       path: IntrocourseApp/Supporting/Info.plist

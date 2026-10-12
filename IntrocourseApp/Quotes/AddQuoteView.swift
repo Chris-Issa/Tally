@@ -25,8 +25,10 @@ struct AddQuoteView: View {
     @State private var discountMode = DiscountMode.percent
     @State private var discountValue: Decimal?
     @State private var terms: String
+    private let onSave: () -> Void
 
-    init() {
+    init(onSave: @escaping () -> Void = {}) {
+        self.onSave = onSave
         // Starts from the terms set in Settings and can be changed for this quote only.
         _terms = State(initialValue: UserDefaults.standard.string(forKey: PreferenceKey.terms) ?? "")
     }
@@ -161,6 +163,7 @@ struct AddQuoteView: View {
         quote.terms = terms
         quote.depositPercent = Decimal(depositPercent)
         modelContext.insert(quote)
+        onSave()
         dismiss()
     }
 }
