@@ -1,0 +1,311 @@
+{
+  "id": "e7f30b06-6f1e-5253-a271-a26ece215e25",
+  "version": "4.1.0",
+  "title": "Tally Subsystem Decomposition",
+  "type": "ComponentDiagram",
+  "nodes": [
+    {
+      "id": "0d03997d-611c-50a9-b45a-b028ef6d1179",
+      "width": 900,
+      "height": 520,
+      "type": "componentSubsystem",
+      "position": {
+        "x": -100,
+        "y": 130
+      },
+      "data": {
+        "name": "Tally App",
+        "isComponentSubsystemHeaderShown": false
+      },
+      "measured": {
+        "width": 900,
+        "height": 520
+      }
+    },
+    {
+      "id": "6fd7ba56-6bc6-555d-98b4-cb3fd5c773a4",
+      "width": 190,
+      "height": 100,
+      "type": "component",
+      "position": {
+        "x": 265,
+        "y": 780
+      },
+      "data": {
+        "name": "Exchange Rate Server",
+        "isComponentHeaderShown": true
+      },
+      "measured": {
+        "width": 190,
+        "height": 100
+      }
+    },
+    {
+      "id": "11c54d8e-e021-5ddf-8a1e-1d4cd21a8e63",
+      "width": 20,
+      "height": 20,
+      "type": "componentInterface",
+      "position": {
+        "x": 350,
+        "y": 690
+      },
+      "data": {
+        "name": "Currency Rates Service"
+      },
+      "measured": {
+        "width": 20,
+        "height": 20
+      }
+    },
+    {
+      "id": "137a4440-7bd8-464d-b4c0-4217ebfd11ba",
+      "width": 610,
+      "height": 120,
+      "type": "component",
+      "position": {
+        "x": 155,
+        "y": 390
+      },
+      "parentId": "0d03997d-611c-50a9-b45a-b028ef6d1179",
+      "data": {
+        "name": "Quote",
+        "isComponentHeaderShown": true
+      },
+      "measured": {
+        "width": 610,
+        "height": 120
+      }
+    },
+    {
+      "id": "4f404f32-8531-4eb5-9bda-44eb2c963c6e",
+      "width": 180,
+      "height": 120,
+      "type": "component",
+      "position": {
+        "x": 165,
+        "y": 70
+      },
+      "parentId": "0d03997d-611c-50a9-b45a-b028ef6d1179",
+      "data": {
+        "name": "Services",
+        "isComponentHeaderShown": true
+      },
+      "measured": {
+        "width": 180,
+        "height": 120
+      }
+    },
+    {
+      "id": "34a1d938-dc25-4518-b4d2-6fedf6beaf4e",
+      "width": 180,
+      "height": 120,
+      "type": "component",
+      "position": {
+        "x": 370,
+        "y": 70
+      },
+      "parentId": "0d03997d-611c-50a9-b45a-b028ef6d1179",
+      "data": {
+        "name": "Preferences",
+        "isComponentHeaderShown": true
+      },
+      "measured": {
+        "width": 180,
+        "height": 120
+      }
+    },
+    {
+      "id": "5f55909d-6609-487e-b675-ec9b1a24a93e",
+      "width": 180,
+      "height": 120,
+      "type": "component",
+      "position": {
+        "x": 625,
+        "y": 70
+      },
+      "parentId": "0d03997d-611c-50a9-b45a-b028ef6d1179",
+      "data": {
+        "name": "Quote Book",
+        "isComponentHeaderShown": true
+      },
+      "measured": {
+        "width": 180,
+        "height": 120
+      }
+    },
+    {
+      "id": "56f8d28d-068d-432a-a22c-fe2b701dc2ea",
+      "width": 20,
+      "height": 20,
+      "type": "componentInterface",
+      "position": {
+        "x": 245,
+        "y": 265
+      },
+      "parentId": "0d03997d-611c-50a9-b45a-b028ef6d1179",
+      "data": {
+        "name": "Selected Services Service"
+      },
+      "measured": {
+        "width": 20,
+        "height": 20
+      }
+    },
+    {
+      "id": "20f665d3-657e-44dd-abd0-2d20f6b96d96",
+      "width": 20,
+      "height": 20,
+      "type": "componentInterface",
+      "position": {
+        "x": 440,
+        "y": 265
+      },
+      "parentId": "0d03997d-611c-50a9-b45a-b028ef6d1179",
+      "data": {
+        "name": "User Data Service"
+      },
+      "measured": {
+        "width": 20,
+        "height": 20
+      }
+    },
+    {
+      "id": "20c155a9-da22-49bb-a50e-32d53a1cde96",
+      "width": 20,
+      "height": 20,
+      "type": "componentInterface",
+      "position": {
+        "x": 705,
+        "y": 265
+      },
+      "parentId": "0d03997d-611c-50a9-b45a-b028ef6d1179",
+      "data": {
+        "name": "Generated Quote Service"
+      },
+      "measured": {
+        "width": 20,
+        "height": 20
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "77a0f464-1171-523a-aa2a-54f54f66ba69",
+      "source": "6fd7ba56-6bc6-555d-98b4-cb3fd5c773a4",
+      "target": "11c54d8e-e021-5ddf-8a1e-1d4cd21a8e63",
+      "type": "ComponentProvidedInterface",
+      "sourceHandle": "top",
+      "targetHandle": "bottom",
+      "data": {
+        "points": [],
+        "sourceAnchor": {
+          "side": "top",
+          "ratio": 0.5
+        }
+      }
+    },
+    {
+      "id": "c65d21c5-2747-4839-bc90-835e3e0d8a1a",
+      "source": "137a4440-7bd8-464d-b4c0-4217ebfd11ba",
+      "target": "11c54d8e-e021-5ddf-8a1e-1d4cd21a8e63",
+      "type": "ComponentRequiredInterface",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "data": {
+        "points": []
+      }
+    },
+    {
+      "id": "b70c55b6-5a21-43f1-82a7-83fff5cdbda9",
+      "source": "137a4440-7bd8-464d-b4c0-4217ebfd11ba",
+      "target": "20c155a9-da22-49bb-a50e-32d53a1cde96",
+      "type": "ComponentProvidedInterface",
+      "sourceHandle": "top",
+      "targetHandle": "left",
+      "data": {
+        "sourceAnchor": {
+          "side": "top",
+          "ratio": 0.9180327868852459
+        },
+        "points": []
+      }
+    },
+    {
+      "id": "2b54d3f0-b3b4-4e4d-b5c3-d5fca21c2f20",
+      "source": "5f55909d-6609-487e-b675-ec9b1a24a93e",
+      "target": "20c155a9-da22-49bb-a50e-32d53a1cde96",
+      "type": "ComponentRequiredInterface",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "data": {
+        "points": []
+      }
+    },
+    {
+      "id": "a0d0d359-27eb-455f-9d21-5cca9ab8307d",
+      "source": "137a4440-7bd8-464d-b4c0-4217ebfd11ba",
+      "target": "20f665d3-657e-44dd-abd0-2d20f6b96d96",
+      "type": "ComponentRequiredInterface",
+      "sourceHandle": "top",
+      "targetHandle": "bottom",
+      "data": {
+        "points": [
+          {
+            "x": 350,
+            "y": 520
+          },
+          {
+            "x": 350,
+            "y": 419
+          }
+        ],
+        "sourceAnchor": {
+          "side": "top",
+          "ratio": 0.48360655737704916
+        },
+        "targetAnchor": {
+          "side": "bottom",
+          "ratio": 0.5
+        }
+      }
+    },
+    {
+      "id": "a3823f0c-8877-45cf-b688-bc2c74d07022",
+      "source": "137a4440-7bd8-464d-b4c0-4217ebfd11ba",
+      "target": "56f8d28d-068d-432a-a22c-fe2b701dc2ea",
+      "type": "ComponentRequiredInterface",
+      "sourceHandle": "top",
+      "targetHandle": "bottom",
+      "data": {
+        "sourceAnchor": {
+          "side": "top",
+          "ratio": 0.16393442622950818
+        },
+        "points": []
+      }
+    },
+    {
+      "id": "3fbec92c-2cf3-413f-9179-883664865980",
+      "source": "4f404f32-8531-4eb5-9bda-44eb2c963c6e",
+      "target": "56f8d28d-068d-432a-a22c-fe2b701dc2ea",
+      "type": "ComponentProvidedInterface",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "data": {
+        "points": []
+      }
+    },
+    {
+      "id": "9e830c9c-77b9-43d2-b986-f45371535600",
+      "source": "34a1d938-dc25-4518-b4d2-6fedf6beaf4e",
+      "target": "20f665d3-657e-44dd-abd0-2d20f6b96d96",
+      "type": "ComponentProvidedInterface",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "data": {
+        "points": []
+      }
+    }
+  ],
+  "assessments": {}
+}
