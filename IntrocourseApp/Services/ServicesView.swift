@@ -50,7 +50,7 @@ struct ServicesView: View {
 }
 
 struct ServiceRow: View {
-    @AppStorage("preferredCurrency") private var preferredCurrency = "EUR"
+    @AppStorage(PreferenceKey.preferredCurrency) private var preferredCurrency = "EUR"
         let service: Service
 
     var body: some View {

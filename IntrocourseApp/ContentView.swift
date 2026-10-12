@@ -8,8 +8,8 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         TabView {
-            Tab("New Quote", systemImage: "square.and.pencil") {
-                NewQuoteView()
+            Tab("Quotes", systemImage: "square.and.pencil") {
+                QuotesView()
             }
 
             Tab("Services", systemImage: "slider.horizontal.3") {

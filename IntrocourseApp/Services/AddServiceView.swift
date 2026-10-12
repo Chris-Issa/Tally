@@ -9,7 +9,7 @@ import SwiftUI
 import SwiftData
 
 struct AddServiceView: View {
-    @AppStorage("preferredCurrency") private var preferredCurrency = "EUR"
+    @AppStorage(PreferenceKey.preferredCurrency) private var preferredCurrency = "EUR"
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @State private var name: String
