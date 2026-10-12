@@ -21,6 +21,7 @@ class Quote {
     // Saved as it was when the quote was created, so it matches what the client received.
     var total: Decimal = 0
     var terms: String = ""
+    var depositPercent: Decimal = 0
     var date: Date
 
     init(clientName: String, projectTitle: String = "", date: Date = .now) {

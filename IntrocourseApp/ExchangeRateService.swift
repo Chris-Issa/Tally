@@ -1,3 +1,8 @@
+//
+//  ExchangeRateService.swift
+//  IntrocourseApp
+//
+
 import Foundation
 import OSLog
 
@@ -25,7 +30,8 @@ struct RateResponse: Codable {
     let date: String
     let base: String
     let quote: String
-    let rate: Double
+    // Decimal, like the prices it converts.
+    let rate: Decimal
 }
 
 // MARK: - Service
@@ -37,7 +43,7 @@ struct ExchangeRateService {
     private let session: URLSession
     private let baseURL = URL(string: "https://api.frankfurter.dev/v2")!
     private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "ExchangeRateApp",
+        subsystem: Bundle.main.bundleIdentifier ?? "Tally",
         category: "networking"
     )
 
@@ -101,4 +107,29 @@ extension URLSession {
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
         return URLSession(configuration: config)
     }()
+}
+
+// MARK: - Currency list state
+
+/// Loads the currencies the API supports and keeps the request state, shared by the app.
+@Observable
+final class CurrencyList {
+    enum State {
+        case loading
+        case loaded([CurrencyResponse])
+        case failed
+    }
+
+    private(set) var state = State.loading
+    private let service = ExchangeRateService()
+
+    func load() async {
+        state = .loading
+        do {
+            state = .loaded(try await service.fetchCurrencies())
+        } catch {
+            // A cancelled request counts as failed too, so the picker tries again next time it opens.
+            state = .failed
+        }
+    }
 }

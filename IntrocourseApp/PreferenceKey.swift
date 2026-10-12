@@ -11,4 +11,5 @@ enum PreferenceKey {
     static let chargesVAT = "chargesVAT"
     static let vatPercent = "vatPercent"
     static let terms = "terms"
+    static let depositPercent = "depositPercent"
 }

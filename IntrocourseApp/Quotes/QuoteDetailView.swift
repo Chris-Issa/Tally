@@ -34,7 +34,8 @@ struct QuoteDetailView: View {
             QuoteTotalsSection(calculator: QuoteCalculator(
                 items: quote.items,
                 discountAmount: quote.discountAmount,
-                vatPercent: quote.chargesVAT ? quote.vatPercent : nil
+                vatPercent: quote.chargesVAT ? quote.vatPercent : nil,
+                depositPercent: quote.depositPercent
             ))
             if !quote.terms.isEmpty {
                 Section("Terms") {
@@ -81,6 +82,13 @@ struct QuoteTotalsSection: View {
             LabeledContent("Total") {
                 Text(calculator.total, format: .currency(code: preferredCurrency))
                     .bold()
+            }
+            if calculator.depositPercent > 0 {
+                LabeledContent(
+                    "Deposit \(calculator.depositPercent.formatted())%",
+                    value: calculator.deposit,
+                    format: .currency(code: preferredCurrency)
+                )
             }
         }
     }
