@@ -11,9 +11,10 @@ import OSLog
 
 struct AddQuoteView: View {
     @AppStorage(PreferenceKey.preferredCurrency) private var preferredCurrency = "EUR"
-    // Remembered for the next quote. The Settings tab will edit the same values.
+    // Shared with Settings. Changing VAT here is remembered for the next quote too.
     @AppStorage(PreferenceKey.chargesVAT) private var chargesVAT = true
     @AppStorage(PreferenceKey.vatPercent) private var vatPercent = 19.0
+    @AppStorage(PreferenceKey.depositPercent) private var depositPercent = 50.0
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Tally", category: "quotes")
@@ -26,7 +27,7 @@ struct AddQuoteView: View {
     @State private var terms: String
 
     init() {
-        // The Settings tab will write the default terms. Until then they start empty.
+        // Starts from the terms set in Settings and can be changed for this quote only.
         _terms = State(initialValue: UserDefaults.standard.string(forKey: PreferenceKey.terms) ?? "")
     }
 
@@ -131,7 +132,13 @@ struct AddQuoteView: View {
     }
 
     private var calculator: QuoteCalculator {
-        QuoteCalculator(items: items, discountMode: discountMode, discountValue: discountValue, vatPercent: chargesVAT ? vatRate : nil)
+        QuoteCalculator(
+            items: items,
+            discountMode: discountMode,
+            discountValue: discountValue,
+            vatPercent: chargesVAT ? vatRate : nil,
+            depositPercent: Decimal(depositPercent)
+        )
     }
 
     // Read through the text form so a rate like 8.1 stays exact instead of 8.0999…
@@ -152,6 +159,7 @@ struct AddQuoteView: View {
         quote.discountAmount = calculator.discountAmount
         quote.total = calculator.total
         quote.terms = terms
+        quote.depositPercent = Decimal(depositPercent)
         modelContext.insert(quote)
         dismiss()
     }

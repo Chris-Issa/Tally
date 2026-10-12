@@ -78,7 +78,9 @@ The Quotes tab lists saved quotes, newest first. The pencil button opens the New
 
 The sheet owns the quote while it is being built. It keeps the items, the VAT choice, and the discount as view state and works out the subtotal, discount, VAT, and total from them on every change, so the total is never stored twice and cannot drift. Save is available once there is a project title and at least one service. Saving creates a SwiftData `Quote` with copies of the items and the total, so later changes to a service do not change a quote that was already sent. Tapping a saved quote opens a read-only detail screen, and swiping deletes it after a confirmation alert. The sheet and the detail screen share one totals section, so both show the same lines.
 
-The VAT switch and VAT rate are stored with `@AppStorage` (`chargesVAT`, `vatPercent`), so the next quote starts with the last choice. A producer who does not charge VAT switches it off once. They start as VAT on at 19 percent. The terms start from the `terms` preference on every new quote and can be changed for that quote only, and they are empty until the Settings tab writes them. When Settings is built, it only needs to edit these same keys.
+The VAT switch and VAT rate are stored with `@AppStorage` (`chargesVAT`, `vatPercent`), so the next quote starts with the last choice. A producer who does not charge VAT switches it off once. They start as VAT on at 19 percent. The terms start from the `terms` preference on every new quote and can be changed for that quote only, and Settings edits the same keys. The deposit percent from Settings is saved with each quote and shown under the total.
+
+The Settings tab holds the producer's details, preferred currency, VAT, deposit, and terms, saved with `@AppStorage` so they survive a relaunch. The preferred currency is picked from the currencies the exchange rate API supports, on a picker screen with search that will be reused for the client's currency.
 
 
 ### User experience
@@ -92,7 +94,7 @@ I chose Frankfurter because it is free, needs no account and no API key, and all
 The API has no conversion endpoint, so the app fetches the rate and multiplies the price itself. The networking code is in ExchangeRateService.swift. It fetches the list of currencies for the picker and the latest rates for a chosen base currency. It uses URLSession with async and await, checks the HTTP status, decodes the JSON with Codable, and logs problems with Logger. It lives outside the SwiftUI views.
 
 ### Loading, error, and retry
-Request state is held in an @Observable type that is separate from the SwiftData models, and the views only read that state. While a request is running, the screen shows a progress indicator. When the request succeeds, the converted price and the date of the rate are shown. When it fails, for example with no internet or a bad response from the server, the screen shows a clear message instead of a price, and a Retry button sends the same request again. The service uses a session with the cache switched off, so every request asks the server and a converted price never comes from a saved answer on the phone.
+Request state is held in an @Observable type that is separate from the SwiftData models, and the views only read that state. While a request is running, the screen shows a progress indicator. The currency list is loaded once when the app opens and kept in memory until the app is quit. If it fails, for example with no internet, the currency picker shows a clear message and a Retry button. The converted total in the client's currency comes with story 3. The service uses a session with the cache switched off, so every request asks the server and a converted price never comes from a saved answer on the phone.
 
 ## Build and test
 
