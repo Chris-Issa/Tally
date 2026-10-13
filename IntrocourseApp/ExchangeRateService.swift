@@ -133,3 +133,41 @@ final class CurrencyList {
         }
     }
 }
+
+// MARK: - Client rate state
+
+/// Loads today's rate from the producer's currency to the client's, for the converted total on a quote.
+@Observable
+final class ClientRate {
+    enum State {
+        /// The client pays in the producer's currency, so there is nothing to convert.
+        case idle
+        case loading
+        case loaded(ClientConversion)
+        case failed
+    }
+
+    private(set) var state = State.idle
+    private let service = ExchangeRateService()
+
+    func load(from base: String, to clientCurrency: String) async {
+        guard base != clientCurrency else {
+            state = .idle
+            return
+        }
+        state = .loading
+        do {
+            let rates = try await service.fetchRates(base: base, quotes: [clientCurrency])
+            guard let match = rates.first(where: { $0.quote.caseInsensitiveCompare(clientCurrency) == .orderedSame }) else {
+                throw URLError(.cannotParseResponse)
+            }
+            // The API sends a plain day like "2026-10-09". Read it in the local time zone so it shows as that day.
+            let date = try Date.ISO8601FormatStyle(timeZone: .current).year().month().day().parse(match.date)
+            state = .loaded(ClientConversion(currency: clientCurrency, rate: match.rate, rateDate: date))
+        } catch {
+            // A newer request replaced this one, so it must not show an error.
+            if Task.isCancelled { return }
+            state = .failed
+        }
+    }
+}

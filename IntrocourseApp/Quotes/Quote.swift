@@ -22,6 +22,11 @@ class Quote {
     var total: Decimal = 0
     var terms: String = ""
     var depositPercent: Decimal = 0
+    // The producer's currency when the quote was saved, so a later change in Settings never changes it.
+    // Empty only for quotes saved before currencies were stored.
+    var currency: String?
+    // Set only when the client pays in another currency and the rate had loaded.
+    var clientConversion: ClientConversion?
     var date: Date
 
     init(clientName: String, projectTitle: String = "", date: Date = .now) {
@@ -38,6 +43,19 @@ struct QuoteItem: Codable, Identifiable {
     var name: String
     var price: Decimal
     var includedRevisions: Int
+}
+
+/// The client's currency and the rate from the producer's currency to it, on the day of that rate.
+/// Kept together, so a quote has all three or none.
+struct ClientConversion: Codable {
+    var currency: String
+    var rate: Decimal
+    var rateDate: Date
+
+    /// An amount in the client's currency. Worked out from the rate instead of saved, so it always matches it.
+    func convert(_ amount: Decimal) -> Decimal {
+        amount * rate
+    }
 }
 
 struct ExtraField: Codable, Identifiable {

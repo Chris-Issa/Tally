@@ -81,7 +81,7 @@ struct QuoteRow: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Text(quote.total, format: .currency(code: preferredCurrency))
+            Text(quote.total, format: .currency(code: quote.currency ?? preferredCurrency))
         }
     }
 }
