@@ -1,13 +1,13 @@
 {
   "id": "952e16b7-5912-4248-a998-959ca09e377f",
   "version": "4.1.0",
-  "title": "TallyUML",
+  "title": "TallyUML_v_13.10",
   "type": "ClassDiagram",
   "nodes": [
     {
       "id": "c936ca9e-61f9-4d7f-b25a-eb260e906193",
       "width": 520,
-      "height": 190,
+      "height": 220,
       "type": "class",
       "position": {
         "x": 740,
@@ -37,12 +37,16 @@
           {
             "id": "8b0fa5fc-d6b9-41af-b6f0-9709b1c6bf68",
             "name": "includedRevisions"
+          },
+          {
+            "id": "e8ea930a-bcff-420c-8fbe-610408157371",
+            "name": "detail"
           }
         ]
       },
       "measured": {
         "width": 520,
-        "height": 190
+        "height": 220
       }
     },
     {
@@ -85,32 +89,24 @@
     {
       "id": "734054f0-59a2-4f99-bf78-c220b1eb4319",
       "width": 200,
-      "height": 220,
+      "height": 160,
       "type": "class",
       "position": {
         "x": 125,
         "y": 230
       },
       "data": {
-        "name": "ExchangeRate",
+        "name": "ClientConversion",
         "methods": [
           {
-            "id": "06c8988d-b535-4dcf-8161-f4143c23eb28",
-            "name": "fetch()"
-          },
-          {
-            "id": "0fbd778e-60ba-4269-975c-59ca21fa66bd",
-            "name": "retry()"
+            "id": "7fc41511-b169-4f0e-b613-d3291e115186",
+            "name": "convert()"
           }
         ],
         "attributes": [
           {
-            "id": "519abb66-9141-4cfd-82d6-42feb753393f",
-            "name": "fromCurrency"
-          },
-          {
             "id": "5fc0c4b7-bea5-4e20-8442-e6883265ea43",
-            "name": "toCurrency"
+            "name": "currency"
           },
           {
             "id": "a1843651-5ed8-47fd-8f3a-1a6f185c3f78",
@@ -118,23 +114,23 @@
           },
           {
             "id": "ac7e9b1d-ef18-471e-9999-3b3d5b40b8ca",
-            "name": "fetchedAt"
+            "name": "rateDate"
           }
         ]
       },
       "measured": {
         "width": 200,
-        "height": 220
+        "height": 160
       }
     },
     {
       "id": "6dfd9758-cd57-4460-8cb4-08ba91331654",
       "width": 230,
-      "height": 250,
+      "height": 430,
       "type": "class",
       "position": {
-        "x": 1295,
-        "y": 440
+        "x": 1300,
+        "y": 395
       },
       "data": {
         "name": "UserSettings",
@@ -155,7 +151,7 @@
           },
           {
             "id": "656ce165-9c84-4132-8ddc-afd895bcadc8",
-            "name": "phoneNumber"
+            "name": "phone"
           },
           {
             "id": "700fa568-40e5-4ec3-9459-bb372f6bdbbd",
@@ -168,18 +164,42 @@
           {
             "id": "9546b218-78fe-4ac1-beaf-04baf56e10e0",
             "name": "terms"
+          },
+          {
+            "id": "ce756578-6e00-43d8-bd51-dc4be3a5f1d3",
+            "name": "businessName"
+          },
+          {
+            "id": "5358ef33-204d-4b2f-885c-3fdabaa99f2d",
+            "name": "address"
+          },
+          {
+            "id": "b3cc9033-8121-4ae9-9db9-a0a30a4231b5",
+            "name": "taxNumber"
+          },
+          {
+            "id": "c1e1fa09-1d13-4b1a-aaa1-f3b382284a32",
+            "name": "photo"
+          },
+          {
+            "id": "153e627c-2839-4f92-bddc-5731f8944df7",
+            "name": "chargesVAT"
+          },
+          {
+            "id": "5cf85af8-c839-4744-b667-22586ec383be",
+            "name": "vatPercent"
           }
         ]
       },
       "measured": {
         "width": 230,
-        "height": 250
+        "height": 430
       }
     },
     {
       "id": "a31485ca-a127-41ac-8837-d348c2de1ef9",
       "width": 330,
-      "height": 190,
+      "height": 160,
       "type": "class",
       "position": {
         "x": 125,
@@ -197,10 +217,6 @@
             "name": "deleteQuote()"
           },
           {
-            "id": "67fb48c8-fc8c-418e-bfa8-0700cf356a21",
-            "name": "searchByClient()"
-          },
-          {
             "id": "2c8c21c1-0540-4280-bcb5-15d3bcb6d8dd",
             "name": "sortByDate()"
           }
@@ -214,7 +230,7 @@
       },
       "measured": {
         "width": 330,
-        "height": 190
+        "height": 160
       }
     },
     {
@@ -237,7 +253,7 @@
         "attributes": [
           {
             "id": "0019023a-2488-4a61-b621-19137604ff75",
-            "name": "serviceName"
+            "name": "name"
           },
           {
             "id": "ba3bd028-6a98-4860-b3f9-2d67c519a513",
@@ -257,11 +273,11 @@
     {
       "id": "a1a0530f-c702-42d6-8e89-2cf4e46c3015",
       "width": 420,
-      "height": 400,
+      "height": 490,
       "type": "class",
       "position": {
         "x": 745,
-        "y": 230
+        "y": 265
       },
       "data": {
         "name": "Quote",
@@ -279,20 +295,8 @@
             "name": "changeItemPrice()"
           },
           {
-            "id": "8cbdeae0-7e9c-4c2b-abc1-3bd3a0e83712",
-            "name": "total()"
-          },
-          {
-            "id": "9a725bf9-3a95-4ebe-9071-e450d800c222",
-            "name": "convertedTotal()"
-          },
-          {
-            "id": "7da171f8-b081-47bd-977f-b70754f2fab1",
-            "name": "shareText()"
-          },
-          {
-            "id": "f8f9e793-3682-4945-ba34-b96029325f98",
-            "name": "duplicate()"
+            "id": "dd9d8dd9-0e47-4218-831e-da4dcd816a0f",
+            "name": "deposit()"
           }
         ],
         "attributes": [
@@ -309,18 +313,70 @@
             "name": "clientName"
           },
           {
-            "id": "1dd8cbd6-038b-409a-bdee-838e20cd79dd",
-            "name": "clientCurrency"
+            "id": "c35722a2-1440-485b-a697-072efa6abb47",
+            "name": "projectTitle"
           },
           {
-            "id": "c35722a2-1440-485b-a697-072efa6abb47",
-            "name": "workTitle"
+            "id": "c02b91c6-c700-45d7-a3c5-20d53813d7f3",
+            "name": "currency"
+          },
+          {
+            "id": "e8c4c3e8-8b24-4b9c-9f02-30dc54c9927e",
+            "name": "chargesVAT"
+          },
+          {
+            "id": "5ad04b00-34aa-49b4-a32b-ef9aa862de91",
+            "name": "vatPercent"
+          },
+          {
+            "id": "f9909ead-bbb3-4471-a456-2a29f816adba",
+            "name": "discountAmount"
+          },
+          {
+            "id": "b9d92c51-cf60-429b-a4a6-61b210c264f6",
+            "name": "total"
+          },
+          {
+            "id": "d803172d-494c-457d-a419-738debdfc60a",
+            "name": "depositPercent"
+          },
+          {
+            "id": "9ae71178-5e65-4230-ab47-b3a7d7e4e99d",
+            "name": "terms"
           }
         ]
       },
       "measured": {
         "width": 420,
-        "height": 400
+        "height": 490
+      }
+    },
+    {
+      "id": "7b4329f1-142c-477d-a24f-e5181b46450a",
+      "width": 160,
+      "height": 100,
+      "type": "class",
+      "position": {
+        "x": 1105,
+        "y": 815
+      },
+      "data": {
+        "name": "ExtraField",
+        "methods": [],
+        "attributes": [
+          {
+            "id": "260e05b6-f2e4-4796-9db9-748b5ada796e",
+            "name": "label"
+          },
+          {
+            "id": "8f89664a-8226-42f7-8cbe-2afbb836b3ce",
+            "name": "value"
+          }
+        ]
+      },
+      "measured": {
+        "width": 160,
+        "height": 100
       }
     }
   ],
@@ -357,11 +413,11 @@
           },
           {
             "x": 1425,
-            "y": 311
+            "y": 364
           },
           {
             "x": 1165,
-            "y": 311
+            "y": 364
           }
         ],
         "sourceAnchor": {
@@ -391,31 +447,39 @@
     },
     {
       "id": "c1d02b2a-d271-4ef7-974d-73b62ce1c7ce",
-      "source": "a1a0530f-c702-42d6-8e89-2cf4e46c3015",
-      "target": "734054f0-59a2-4f99-bf78-c220b1eb4319",
-      "type": "ClassUnidirectional",
-      "sourceHandle": "left",
-      "targetHandle": "right-between-mid-top-center",
+      "source": "734054f0-59a2-4f99-bf78-c220b1eb4319",
+      "target": "a1a0530f-c702-42d6-8e89-2cf4e46c3015",
+      "type": "ClassComposition",
+      "sourceHandle": "right-between-mid-top-center",
+      "targetHandle": "left",
       "data": {
-        "sourceMultiplicity": "*",
-        "targetMultiplicity": "0..1",
+        "sourceMultiplicity": "0..1",
+        "targetMultiplicity": "1",
         "points": [
           {
-            "x": 745,
-            "y": 340
+            "x": 325,
+            "y": 310
           },
           {
-            "x": 325,
-            "y": 340
+            "x": 535,
+            "y": 310
+          },
+          {
+            "x": 535,
+            "y": 400
+          },
+          {
+            "x": 745,
+            "y": 400
           }
         ],
         "sourceAnchor": {
-          "side": "left",
-          "ratio": 0.275
-        },
-        "targetAnchor": {
           "side": "right",
           "ratio": 0.5
+        },
+        "targetAnchor": {
+          "side": "left",
+          "ratio": 0.275
         }
       }
     },
@@ -445,6 +509,41 @@
           "side": "right",
           "ratio": 0.44594594594594594
         }
+      }
+    },
+    {
+      "id": "548b7d15-6356-4f7b-be57-231da4dc1fc0",
+      "source": "7b4329f1-142c-477d-a24f-e5181b46450a",
+      "target": "a1a0530f-c702-42d6-8e89-2cf4e46c3015",
+      "type": "ClassComposition",
+      "sourceHandle": "left",
+      "targetHandle": "bottom",
+      "data": {
+        "points": [
+          {
+            "x": 1105,
+            "y": 865
+          },
+          {
+            "x": 955,
+            "y": 865
+          },
+          {
+            "x": 955,
+            "y": 755
+          }
+        ],
+        "sourceMultiplicity": "*",
+        "sourceRole": "",
+        "sourceAnchor": {
+          "side": "left",
+          "ratio": 0.5
+        },
+        "targetAnchor": {
+          "side": "bottom",
+          "ratio": 0.5
+        },
+        "targetMultiplicity": "1"
       }
     }
   ],
