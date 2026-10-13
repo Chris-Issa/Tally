@@ -11,10 +11,6 @@ import OSLog
 
 struct AddQuoteView: View {
     @AppStorage(PreferenceKey.preferredCurrency) private var preferredCurrency = "EUR"
-    // Shared with Settings. Changing VAT here is remembered for the next quote too.
-    @AppStorage(PreferenceKey.chargesVAT) private var chargesVAT = true
-    @AppStorage(PreferenceKey.vatPercent) private var vatPercent = 19.0
-    @AppStorage(PreferenceKey.depositPercent) private var depositPercent = 50.0
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Tally", category: "quotes")
@@ -25,12 +21,23 @@ struct AddQuoteView: View {
     @State private var discountMode = DiscountMode.percent
     @State private var discountValue: Decimal?
     @State private var terms: String
+    @State private var chargesVAT: Bool
+    @State private var vatPercent: Double
+    @State private var depositPercent: Double
+    @State private var clientCurrency: String
+    @State private var clientRate = ClientRate()
     private let onSave: () -> Void
 
     init(onSave: @escaping () -> Void = {}) {
         self.onSave = onSave
         // Starts from the terms set in Settings and can be changed for this quote only.
         _terms = State(initialValue: UserDefaults.standard.string(forKey: PreferenceKey.terms) ?? "")
+        // VAT and deposit also start from Settings, with the same defaults, and a change here applies to this quote only.
+        _chargesVAT = State(initialValue: UserDefaults.standard.object(forKey: PreferenceKey.chargesVAT) as? Bool ?? true)
+        _vatPercent = State(initialValue: UserDefaults.standard.object(forKey: PreferenceKey.vatPercent) as? Double ?? 19)
+        _depositPercent = State(initialValue: UserDefaults.standard.object(forKey: PreferenceKey.depositPercent) as? Double ?? 50)
+        // Starts as the producer's own currency, so nothing is converted until they pick another one.
+        _clientCurrency = State(initialValue: UserDefaults.standard.string(forKey: PreferenceKey.preferredCurrency) ?? "EUR")
     }
 
     var body: some View {
@@ -40,7 +47,12 @@ struct AddQuoteView: View {
                 servicesSection
                 vatSection
                 discountSection
-                QuoteTotalsSection(calculator: calculator)
+                Section("Deposit") {
+                    // The same picker as in Settings.
+                    WheelPickerRow(title: "Deposit", value: $depositPercent, range: 0...100)
+                }
+                QuoteTotalsSection(calculator: calculator, currency: preferredCurrency)
+                clientCurrencySection
                 Section("Terms") {
                     TextField("Terms", text: $terms, axis: .vertical)
                         .lineLimit(3...)
@@ -57,12 +69,21 @@ struct AddQuoteView: View {
                         save()
                     }
                     .disabled(projectTitle.trimmingCharacters(in: .whitespaces).isEmpty || items.isEmpty
-                              || items.contains { $0.price < 0 } || discountValue ?? 0 < 0
-                              || chargesVAT && !(0...100).contains(vatPercent))
+                              || items.contains { $0.price < 0 } || discountValue ?? 0 < 0)
                 }
             }
             .onChange(of: discountMode) {
                 discountValue = nil
+            }
+            // A final price typed in one currency must not be read as another.
+            .onChange(of: finalPriceCurrency) {
+                if discountMode == .finalPrice {
+                    discountValue = nil
+                }
+            }
+            // Runs again whenever the client's currency changes and cancels the request before it.
+            .task(id: clientCurrency) {
+                await loadRate()
             }
         }
     }
@@ -108,11 +129,8 @@ struct AddQuoteView: View {
         Section("VAT") {
             Toggle("Charge VAT", isOn: $chargesVAT)
             if chargesVAT {
-                LabeledContent("VAT rate in %") {
-                    TextField("19", value: $vatPercent, format: .number)
-                        .keyboardType(.decimalPad)
-                        .multilineTextAlignment(.trailing)
-                }
+                // The same picker as in Settings.
+                WheelPickerRow(title: "VAT rate", value: $vatPercent, range: 1...30)
             }
         }
     }
@@ -130,7 +148,44 @@ struct AddQuoteView: View {
                     .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)
             }
+            if discountMode == .finalPrice {
+                Text("Enter the total the client pays in \(finalPriceCurrency).")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            if calculator.totalReduction > 0 {
+                Text("You give up \(calculator.totalReduction, format: .currency(code: preferredCurrency)).")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         }
+    }
+
+    private var loadedConversion: ClientConversion? {
+        if case let .loaded(conversion) = clientRate.state { conversion } else { nil }
+    }
+
+    // The final price is in the client's currency only while their rate is loaded, so it can be converted back.
+    private var finalPriceCurrency: String {
+        loadedConversion?.currency ?? preferredCurrency
+    }
+
+    // The converted total is worked out from the loaded rate on every change, so only a new currency needs a request.
+    private var clientCurrencySection: some View {
+        Section("Client currency") {
+            NavigationLink {
+                CurrencyPickerView(selection: $clientCurrency)
+            } label: {
+                LabeledContent("Currency", value: clientCurrency)
+            }
+            ClientRateRows(state: clientRate.state, total: calculator.total, currency: preferredCurrency) {
+                Task { await loadRate() }
+            }
+        }
+    }
+
+    private func loadRate() async {
+        await clientRate.load(from: preferredCurrency, to: clientCurrency)
     }
 
     private var calculator: QuoteCalculator {
@@ -139,7 +194,8 @@ struct AddQuoteView: View {
             discountMode: discountMode,
             discountValue: discountValue,
             vatPercent: chargesVAT ? vatRate : nil,
-            depositPercent: Decimal(depositPercent)
+            depositPercent: Decimal(depositPercent),
+            clientRate: loadedConversion?.rate
         )
     }
 
@@ -162,6 +218,9 @@ struct AddQuoteView: View {
         quote.total = calculator.total
         quote.terms = terms
         quote.depositPercent = Decimal(depositPercent)
+        quote.currency = preferredCurrency
+        // Without a loaded rate the quote stays in the producer's currency, so it is never half converted.
+        quote.clientConversion = loadedConversion
         modelContext.insert(quote)
         onSave()
         dismiss()
@@ -190,7 +249,57 @@ enum DiscountMode: CaseIterable {
     }
 }
 
-#Preview {
+/// The rows under the client's currency for each state of the rate request: nothing, loading, the converted total, or an error with Retry.
+struct ClientRateRows: View {
+    let state: ClientRate.State
+    /// The total in the producer's currency.
+    let total: Decimal
+    let currency: String
+    let onRetry: () -> Void
+
+    var body: some View {
+        switch state {
+        case .idle:
+            EmptyView()
+        case .loading:
+            LabeledContent("Loading today's rate") {
+                ProgressView()
+            }
+        case let .loaded(conversion):
+            ConvertedTotalRow(total: total, currency: currency, conversion: conversion)
+        case .failed:
+            Label("Couldn't load today's rate. Check your internet connection.", systemImage: "wifi.exclamationmark")
+                .foregroundStyle(.secondary)
+            Text("Without a rate, the quote is saved in \(currency) only.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            Button("Retry", action: onRetry)
+        }
+    }
+}
+
+#Preview("New quote") {
     AddQuoteView()
         .modelContainer(for: [Service.self, Quote.self], inMemory: true)
+        .environment(CurrencyList())
+}
+
+#Preview("Client rate states") {
+    // Mixing 300 and mastering 120, plus 19% VAT.
+    let total: Decimal = 499.8
+    Form {
+        Section("Loading") {
+            ClientRateRows(state: .loading, total: total, currency: "EUR") {}
+        }
+        Section("Loaded") {
+            ClientRateRows(
+                state: .loaded(ClientConversion(currency: "USD", rate: 1.1206, rateDate: .now)),
+                total: total,
+                currency: "EUR"
+            ) {}
+        }
+        Section("Failed") {
+            ClientRateRows(state: .failed, total: total, currency: "EUR") {}
+        }
+    }
 }
