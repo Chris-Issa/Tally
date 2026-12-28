@@ -6,6 +6,12 @@ Every song needs a different mix of services, but the services and the rules beh
 
 Built in the Intro Course of the iPraktikum at the Technical University of Munich, where it won first place in the app contest.
 
+<p>
+  <img src="screenshots/quotes.png" width="30%" alt="List of saved quotes with project, client, date and total">
+  <img src="screenshots/quote.png" width="30%" alt="A saved quote with discount, VAT, deposit and the total in dollars">
+  <img src="screenshots/services.png" width="30%" alt="List of services with prices and included revisions">
+</p>
+
 ## What it does
 
 - Keep a list of your services, each with a price and the number of revisions included.
