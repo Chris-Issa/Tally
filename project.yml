@@ -4,7 +4,7 @@ name: IntrocourseApp # Rename when you choose your app name.
 options:
   groupSortPosition: top
   groupOrdering:
-    - order: [IntrocourseApp, docs, diagrams, screenshots] # Rename the first entry with the source folder.
+    - order: [IntrocourseApp, diagrams, screenshots] # Rename the first entry with the source folder.
 
 # Keep project and app documentation visible in Xcode without bundling it.
 fileGroups:
@@ -12,8 +12,6 @@ fileGroups:
   - .swiftlint.yml
   - .gitignore
   - README.md
-  - AGENTS.md
-  - docs
   - diagrams
   - screenshots
 
@@ -68,7 +66,7 @@ targets:
           export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
           swiftlint_binary="${SWIFTLINT_BINARY:-swiftlint}"
           if ! command -v "$swiftlint_binary" >/dev/null 2>&1; then
-            echo "error: SwiftLint is missing. Install it using docs/development.md." >&2
+            echo "error: SwiftLint is missing. Install it with: brew install swiftlint" >&2
             exit 1
           fi
           installed_version=$("$swiftlint_binary" version)

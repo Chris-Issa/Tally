@@ -5,7 +5,7 @@ set -eu
 PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
 export PATH
 if ! command -v swiftlint >/dev/null 2>&1; then
-  echo "SwiftLint is missing. Install it using docs/development.md." >&2
+  echo "SwiftLint is missing. Install it with: brew install swiftlint" >&2
   exit 1
 fi
 installed_version=$(swiftlint version)
